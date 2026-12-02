@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DessertBloom - Untuk Pemilik Toko</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #e875a1;
+    --pink-dark: #cf5686;
+    --pink-soft: #fce4ec;
+    --pink-light: #fff1f6;
+    --cream: #fffaf5;
+    --brown: #654c48;
+    --text: #634c50;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+    padding: 20px 0;
+    background: rgba(255,250,245,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #f8dce7;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--pink-dark);
+}
+
+.logo span {
+    color: #9c6d65;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink-dark);
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--pink);
+    color: white;
+    box-shadow: 0 7px 20px #e875a133;
+}
+
+.btn-primary:hover {
+    background: var(--pink-dark);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 2px solid var(--pink);
+    color: var(--pink-dark);
+    background: white;
+}
+
+.btn-outline:hover {
+    background: var(--pink-light);
+}
+
+/* HERO */
+
+.hero {
+    padding: 85px 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 10%, #ffe0eb 0, transparent 30%),
+        radial-gradient(circle at 5% 90%, #fff0d9 0, transparent 30%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background: #ffe4ef;
+    color: #c55785;
+    padding: 10px 17px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.2;
+    color: #754d57;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--pink);
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    max-width: 570px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 35px;
+    box-shadow: 0 25px 60px #e8a2bd55;
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 25px;
+    left: -25px;
+    background: white;
+    padding: 20px;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px #00000012;
+}
+
+.floating-card h4 {
+    color: var(--pink-dark);
+    margin-bottom: 5px;
+}
+
+.floating-card p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* STATS */
+
+.stats {
+    padding: 30px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    background: white;
+    border: 1px solid #f8dce7;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 10px 35px #e8a2bd15;
+}
+
+.stat {
+    text-align: center;
+    padding: 15px;
+}
+
+.stat h3 {
+    font-size: 23px;
+    color: var(--pink-dark);
+    margin-bottom: 8px;
+}
+
+.stat p {
+    font-size: 14px;
+}
+
+/* SECTION */
+
+section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.section-heading .small-title {
+    color: var(--pink-dark);
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #754d57;
+    margin-bottom: 18px;
+}
+
+.section-heading p {
+    line-height: 1.8;
+}
+
+/* FEATURES */
+
+.features {
+    background: #fff3f7;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid #f8dce7;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 40px #e8a2bd22;
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffe5ef;
+    border-radius: 20px;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: #754d57;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* DASHBOARD */
+
+.dashboard-section {
+    background: var(--cream);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.dashboard-image img {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px #d88ca722;
+}
+
+.dashboard-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    margin-bottom: 20px;
+    color: #754d57;
+}
+
+.dashboard-content > p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.check-list {
+    list-style: none;
+}
+
+.check-list li {
+    margin-bottom: 17px;
+    line-height: 1.6;
+}
+
+.check-list li::before {
+    content: "♡";
+    color: var(--pink-dark);
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+/* PROCESS */
+
+.process {
+    background: #fff3f7;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.process-card {
+    background: white;
+    border-radius: 25px;
+    padding: 28px;
+    text-align: center;
+    border: 1px solid #f8dce7;
+}
+
+.process-number {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pink);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.process-card h3 {
+    margin-bottom: 12px;
+    color: #754d57;
+}
+
+.process-card p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* BENEFITS */
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.benefit-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+.benefit-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 20px;
+    color: #754d57;
+}
+
+.benefit-box {
+    padding: 20px;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #f8dce7;
+    margin-bottom: 15px;
+}
+
+.benefit-box h3 {
+    margin-bottom: 8px;
+    color: var(--pink-dark);
+}
+
+.benefit-box p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CTA */
+
+.cta {
+    padding: 75px 0;
+}
+
+.cta-box {
+    background: linear-gradient(135deg,#e875a1,#f5a6c4);
+    border-radius: 35px;
+    padding: 65px 35px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.cta-box p {
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+.cta-box .btn {
+    background: white;
+    color: var(--pink-dark);
+}
+
+.cta-box .btn:hover {
+    transform: translateY(-3px);
+}
+
+/* FAQ */
+
+.faq {
+    background: #fff3f7;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid #f8dce7;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.faq-answer {
+    padding: 0 22px 22px;
+    display: none;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.faq-item.active .faq-question span {
+    transform: rotate(45deg);
+}
+
+/* FOOTER */
+
+footer {
+    background: #754d57;
+    color: white;
+    padding: 45px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 30px;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+footer p, footer a {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #ffeaf1;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff30;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero-grid,
+    .dashboard-grid,
+    .benefit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-image {
+        margin-top: 25px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media(max-width:600px) {
+    .nav-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero-image img {
+        height: 330px;
+    }
+
+    .floating-card {
+        left: 10px;
+    }
+
+    .feature-grid,
+    .process-grid,
+    .stats-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+
+    .section-heading h2,
+    .dashboard-content h2,
+    .benefit-content h2,
+    .cta-box h2 {
+        font-size: 31px;
+    }
+
+    .cta-box {
+        padding: 45px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-content">
+        <a href="#" class="logo">Dessert<span>Bloom</span> ♡</a>
+
+        <div class="nav-links">
+            <a href="#fitur">Fitur</a>
+            <a href="#cara-kerja">Cara Kerja</a>
+            <a href="#manfaat">Manfaat</a>
+            <a href="#faq">FAQ</a>
+            <a href="#daftar" class="btn btn-primary">Daftarkan Toko</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+            <span class="badge">♡ Solusi Digital untuk Bisnis Dessert</span>
+
+            <h1>
+                Bisnis Dessert Kamu,
+                <span>Lebih Mudah Dikelola!</span>
+            </h1>
+
+            <p>
+                Kelola toko, tampilkan produk, atur harga, dan terima
+                pesanan pelanggan dalam satu website.
+                Saatnya usaha dessert kamu berkembang bersama teknologi digital!
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#daftar" class="btn btn-primary">
+                    Daftarkan Toko Sekarang ♡
+                </a>
+
+                <a href="#fitur" class="btn btn-outline">
+                    Lihat Fitur
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85"
+                 alt="Kue dessert cantik">
+
+            <div class="floating-card">
+                <h4>🍰 Toko Dessert Online</h4>
+                <p>Kelola bisnis lebih praktis dan terorganisir!</p>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="container">
+        <div class="stats-grid">
+
+            <div class="stat">
+                <h3>♡ Digital</h3>
+                <p>Kelola toko secara online</p>
+            </div>
+
+            <div class="stat">
+                <h3>🍰 Praktis</h3>
+                <p>Produk dan pesanan dalam satu sistem</p>
+            </div>
+
+            <div class="stat">
+                <h3>✨ Terorganisir</h3>
+                <p>Informasi toko lebih mudah dikelola</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="fitur">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">Fitur Spesial untuk Pemilik Toko ♡</span>
+
+            <h2>Semua Kebutuhan Toko Ada di Sini!</h2>
+
+            <p>
+                Dari pendaftaran toko hingga pengelolaan pesanan,
+                semuanya dapat dilakukan melalui dashboard pemilik toko.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🏪</div>
+                <h3>Pendaftaran Toko</h3>
+                <p>
+                    Daftarkan usaha dessert kamu dan bergabung
+                    dengan platform toko dessert digital.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Dashboard Toko</h3>
+                <p>
+                    Lihat ringkasan toko, produk, pesanan masuk,
+                    dan aktivitas toko melalui satu halaman.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🍰</div>
+                <h3>Kelola Produk</h3>
+                <p>
+                    Tambahkan produk dessert, foto, deskripsi,
+                    harga, dan informasi produk lainnya.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Informasi Toko</h3>
+                <p>
+                    Perbarui nama toko, alamat, kontak,
+                    deskripsi, dan profil usaha kamu.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Pesanan Masuk</h3>
+                <p>
+                    Lihat informasi pesanan pelanggan,
+                    produk yang dipesan, jumlah, dan catatan pesanan.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Status Pesanan</h3>
+                <p>
+                    Perbarui status pesanan agar pelanggan
+                    mengetahui perkembangan pesanan mereka.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard-section">
+    <div class="container dashboard-grid">
+
+        <div class="dashboard-image">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85"
+                 alt="Pengelolaan bisnis">
+        </div>
+
+        <div class="dashboard-content">
+
+            <span class="badge">Dashboard Pemilik Toko</span>
+
+            <h2>Kelola Toko Lebih Mudah, Tanpa Ribet!</h2>
+
+            <p>
+                Dashboard dirancang agar pemilik toko dapat mengelola
+                bisnis dessert dengan lebih praktis. Semua informasi
+                penting tersedia dalam satu tempat.
+            </p>
+
+            <ul class="check-list">
+                <li>Kelola informasi dan profil toko.</li>
+                <li>Tambah, edit, dan hapus produk dessert.</li>
+                <li>Atur harga serta foto produk.</li>
+                <li>Periksa pesanan pelanggan yang masuk.</li>
+                <li>Perbarui status pesanan dengan mudah.</li>
+                <li>Kelola katalog produk yang tampil di website.</li>
+            </ul>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="cara-kerja">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">Mulai Bergabung ♡</span>
+            <h2>Bagaimana Cara Menggunakannya?</h2>
+            <p>
+                Proses bergabung dan menggunakan website
+                dibuat sederhana agar pemilik toko mudah memahaminya.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <div class="process-number">1</div>
+                <h3>Daftar Toko</h3>
+                <p>
+                    Isi formulir pendaftaran dengan informasi
+                    pemilik dan toko dessert kamu.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">2</div>
+                <h3>Menunggu Persetujuan</h3>
+                <p>
+                    Admin Utama memeriksa informasi
+                    pendaftaran toko kamu.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">3</div>
+                <h3>Kelola Toko</h3>
+                <p>
+                    Setelah disetujui, login dan tambahkan
+                    produk melalui dashboard toko.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">4</div>
+                <h3>Terima Pesanan</h3>
+                <p>
+                    Produk tampil di website dan kamu
+                    dapat mulai mengelola pesanan pelanggan.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="manfaat">
+    <div class="container benefit-grid">
+
+        <div class="benefit-image">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1000&q=85"
+                 alt="Dessert dan donat">
+        </div>
+
+        <div class="benefit-content">
+            <span class="badge">Kenapa Harus Bergabung? ♡</span>
+
+            <h2>Jadikan Usaha Dessert Kamu Lebih Berkembang!</h2>
+
+            <div class="benefit-box">
+                <h3>✨ Lebih Profesional</h3>
+                <p>
+                    Toko memiliki katalog digital yang rapi
+                    dan dapat diakses pelanggan.
+                </p>
+            </div>
+
+            <div class="benefit-box">
+                <h3>💗 Lebih Mudah Dikelola</h3>
+                <p>
+                    Informasi toko, produk, dan pesanan
+                    dapat dikelola melalui satu dashboard.
+                </p>
+            </div>
+
+            <div class="benefit-box">
+                <h3>🍓 Jangkauan Lebih Luas</h3>
+                <p>
+                    Produk dapat ditemukan oleh pelanggan
+                    yang mengakses platform.
+                </p>
+            </div>
+
+            <div class="benefit-box">
+                <h3>📦 Pesanan Lebih Teratur</h3>
+                <p>
+                    Informasi pesanan tersimpan dan
+                    dikelola melalui sistem.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="daftar">
+    <div class="container">
+
+        <div class="cta-box">
+            <h2>Yuk, Daftarkan Toko Dessert Kamu! 🍰</h2>
+
+            <p>
+                Jadikan usaha dessert kamu bagian dari platform
+                pemesanan dessert digital. Kelola toko, tampilkan produk,
+                dan terima pesanan dengan lebih mudah.
+            </p>
+
+            <a href="registrasi-pemilik.html" class="btn">
+                Daftar Toko Sekarang ♡
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">Frequently Asked Questions</span>
+            <h2>Pertanyaan yang Sering Ditanyakan</h2>
+        </div>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Bagaimana cara mendaftarkan toko?
+                    <span>＋</span>
+                </div>
+                <div class="faq-answer">
+                    Kamu dapat mengisi formulir pendaftaran toko
+                    yang tersedia pada website. Data pendaftaran
+                    akan diperiksa oleh Admin Utama sebelum toko disetujui.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Apakah toko langsung bisa digunakan setelah daftar?
+                    <span>＋</span>
+                </div>
+                <div class="faq-answer">
+                    Tidak. Pemilik toko perlu menunggu persetujuan
+                    Admin Utama terlebih dahulu sebelum mendapatkan
+                    akses untuk mengelola toko.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Apakah saya bisa mengubah harga produk?
+                    <span>＋</span>
+                </div>
+                <div class="faq-answer">
+                    Ya. Pemilik toko dapat mengubah harga produk
+                    melalui dashboard pengelolaan produk.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Bagaimana saya menerima pesanan?
+                    <span>＋</span>
+                </div>
+                <div class="faq-answer">
+                    Pesanan pelanggan akan masuk ke halaman
+                    pengelolaan pesanan pada dashboard toko.
+                    Pemilik toko dapat melihat detail dan
+                    memperbarui status pesanan.
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>DessertBloom ♡</h3>
+                <p>
+                    Platform pemesanan dessert yang membantu
+                    pemilik toko mengelola usaha dan membantu
+                    pelanggan menemukan dessert favoritnya.
+                </p>
+            </div>
+
+            <div>
+                <h3>Menu</h3>
+                <p><a href="#fitur">Fitur</a></p>
+                <p><a href="#cara-kerja">Cara Kerja</a></p>
+                <p><a href="#manfaat">Manfaat</a></p>
+            </div>
+
+            <div>
+                <h3>Informasi</h3>
+                <p><a href="#faq">FAQ</a></p>
+                <p><a href="#daftar">Daftar Toko</a></p>
+                <p><a href="#">Kontak</a></p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 DessertBloom — Website Sistem Pemesanan untuk Toko Dessert ♡
+        </div>
+
+    </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+        const item = question.parentElement;
+        item.classList.toggle('active');
+    });
+});
+</script>
+
+</body>
+</html>
